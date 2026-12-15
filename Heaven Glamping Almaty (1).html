@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heaven Glamping Almaty — Уединенный отдых в горах Алматы</title>
+    
+    <!-- Подключение шрифтов Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Конфигурация цветов и шрифтов Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B3B2B',
+                            light: '#27523D',
+                            dark: '#12291E',
+                        },
+                        sand: {
+                            DEFAULT: '#D4A373',
+                            dark: '#C89666',
+                            light: '#E6CCB2',
+                        },
+                        cream: {
+                            DEFAULT: '#FAF8F5',
+                            dark: '#F0ECE4',
+                        },
+                        graphite: '#1F2421',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Дополнительные кастомные стили -->
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1F2421;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Анимация плавного появления при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B3B2B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C89666;
+        }
+
+        /* Эффект стекла для шапки */
+        .glass-header {
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(27, 59, 43, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-cream">
+
+    <!-- ==================== 1. ШАПКА (HEADER) ==================== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-current flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <!-- Минималистичная SVG-иконка гор и купола -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M3 19h18M4 19a8 8 0 0 1 16 0" stroke-linecap="round"/>
+                        <path d="M7.5 14.5L11 9.5l3 4 2.5-2.5L19 15" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide leading-none">Heaven Glamping</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] opacity-80 mt-0.5">Almaty • Ainabulak</span>
+                </div>
+            </a>
+
+            <!-- Навигация (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                <a href="#about" class="hover:text-sand transition-colors" data-i18n="nav_about">О глэмпинге</a>
+                <a href="#domes" class="hover:text-sand transition-colors" data-i18n="nav_domes">Домики и цены</a>
+                <a href="#spa" class="hover:text-sand transition-colors" data-i18n="nav_spa">Баня и чан</a>
+                <a href="#gallery" class="hover:text-sand transition-colors" data-i18n="nav_gallery">Галерея</a>
+                <a href="#reviews" class="hover:text-sand transition-colors" data-i18n="nav_reviews">Отзывы</a>
+                <a href="#contacts" class="hover:text-sand transition-colors" data-i18n="nav_contacts">Контакты</a>
+            </nav>
+
+            <!-- Правая часть: Переключатель языка + Кнопка WhatsApp + Мобильное меню -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Переключатель языка RU / EN -->
+                <div class="flex items-center rounded-full border border-current/30 p-0.5 text-xs font-medium">
+                    <button id="lang-ru" onclick="setLanguage('ru')" class="px-2.5 py-1 rounded-full bg-sand text-graphite transition-all">RU</button>
+                    <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full transition-all opacity-80 hover:opacity-100">EN</button>
+                </div>
+
+                <!-- Кнопка WhatsApp -->
+                <a href="https://wa.me/77781354052?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%20%D0%B2%20Heaven%20Glamping%20Almaty" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-sand hover:bg-sand-dark text-graphite font-medium text-sm px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span data-i18n="btn_whatsapp_nav">WhatsApp</span>
+                </a>
+
+                <!-- Кнопка бургер-меню для мобильных -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl border border-current/25" aria-label="Открыть меню">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream text-graphite border-b border-forest/10 px-6 py-6 mt-3 shadow-xl">
+            <nav class="flex flex-col gap-4 text-base font-medium">
+                <a href="#about" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_about">О глэмпинге</a>
+                <a href="#domes" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_domes">Домики и цены</a>
+                <a href="#spa" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_spa">Баня и чан</a>
+                <a href="#gallery" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_gallery">Галерея</a>
+                <a href="#reviews" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_reviews">Отзывы</a>
+                <a href="#contacts" onclick="closeMobileMenu()" class="py-1 hover:text-sand-dark" data-i18n="nav_contacts">Контакты</a>
+                <a href="#booking" onclick="closeMobileMenu()" class="mt-2 text-center bg-forest text-cream py-3 rounded-full font-medium" data-i18n="hero_btn_book">Забронировать домик</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ПЕРВЫЙ ЭКРАН (HERO SECTION) ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center text-white overflow-hidden">
+        <!-- Фоновое изображение купольного дома в горах -->
+        <img 
+            src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=2000&q=85" 
+            onerror="this.src='https://placehold.co/1920x1080/1B3B2B/FAF8F5?text=Heaven+Glamping+Almaty'"
+            alt="Купольный дом Heaven Glamping Almaty на фоне гор" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-[pulse_25s_ease-in-out_infinite]"
+        >
+        <!-- Градиентное затемнение для читаемости текста -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-forest-dark/90"></div>
+
+        <!-- Контент первого экрана -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm tracking-widest uppercase mb-6 text-sand-light">
+                <span>★ 4.9 в 2ГИС</span>
+                <span>•</span>
+                <span data-i18n="hero_badge">Алматы, СТ Айнабулак, 3/5</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight mb-6 drop-shadow-sm" data-i18n="hero_title">
+                Уединенный отдых в горах Алматы с панорамным видом
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-white/90 font-light leading-relaxed mb-10" data-i18n="hero_subtitle">
+                Дизайнерские купольные дома в Айнабулаке, горячий банный чан под открытым небом и абсолютная тишина в 30 минутах от города
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sand hover:bg-sand-dark text-graphite font-medium text-base transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5" data-i18n="hero_btn_book">
+                    Забронировать домик
+                </a>
+                <a href="#domes" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-medium text-base transition-all" data-i18n="hero_btn_rates">
+                    Смотреть тарифы
+                </a>
+            </div>
+        </div>
+
+        <!-- Индикатор скролла вниз -->
+        <a href="#about" aria-label="Листать вниз" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-white transition-colors animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- ==================== 3. ПРЕИМУЩЕСТВА (4 КАРТОЧКИ) ==================== -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="about_eyebrow">Философия отдыха</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-3 mb-4" data-i18n="about_title">
+                Единение с природой без компромиссов в комфорте
+            </h2>
+            <p class="text-graphite/75 text-base sm:text-lg font-light" data-i18n="about_desc">
+                Мы создали пространство, где утренний кофе начинается с вида на заснеженные пики Заилийского Алатау, а вечер заканчивается в горячем чане под звездами.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Карточка 1 -->
+            <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-md transition-all reveal">
+                <div class="w-12 h-12 rounded-2xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-forest mb-2" data-i18n="feat_1_title">30 минут от центра Алматы</h3>
+                <p class="text-sm text-graphite/75 leading-relaxed" data-i18n="feat_1_desc">Удобный подъезд в СТ Айнабулак без долгой утомительной дороги — идеально даже для спонтанного вечера.</p>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-md transition-all reveal">
+                <div class="w-12 h-12 rounded-2xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-forest mb-2" data-i18n="feat_2_title">Панорамный вид на горы 180°</h3>
+                <p class="text-sm text-graphite/75 leading-relaxed" data-i18n="feat_2_desc">Вид на живописные вершины Заилийского Алатау прямо из вашей кровати через панорамное окно купола.</p>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-md transition-all reveal">
+                <div class="w-12 h-12 rounded-2xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-forest mb-2" data-i18n="feat_3_title">Приватный горячий чан и баня</h3>
+                <p class="text-sm text-graphite/75 leading-relaxed" data-i18n="feat_3_desc">Собственная терраса с сибирским банным чаном на дровах, запаренным ароматной хвоей и свежими цитрусами.</p>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-md transition-all reveal">
+                <div class="w-12 h-12 rounded-2xl bg-forest/5 text-forest flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-forest mb-2" data-i18n="feat_4_title">Полный комфорт отеля</h3>
+                <p class="text-sm text-graphite/75 leading-relaxed" data-i18n="feat_4_desc">Теплый пол, ортопедический матрас King-size, собственный санузел с душем, быстрый Wi-Fi и мини-кухня.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. РАЗМЕЩЕНИЕ И ТАРИФЫ ==================== -->
+    <section id="domes" class="py-20 sm:py-28 bg-cream-dark/60 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="domes_eyebrow">Проживание</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-2" data-i18n="domes_title">
+                        Дизайнерские купольные дома
+                    </h2>
+                </div>
+
+                <!-- Глобальный переключатель Будни / Выходные -->
+                <div class="inline-flex items-center bg-white p-1.5 rounded-full border border-forest/10 shadow-sm self-start">
+                    <button id="rate-weekday-btn" onclick="setGlobalRateType('weekday')" class="px-5 py-2.5 rounded-full text-sm font-medium bg-forest text-cream transition-all" data-i18n="rate_weekday">
+                        Будни (Пн–Чт)
+                    </button>
+                    <button id="rate-weekend-btn" onclick="setGlobalRateType('weekend')" class="px-5 py-2.5 rounded-full text-sm font-medium text-graphite/70 hover:text-graphite transition-all" data-i18n="rate_weekend">
+                        Выходные (Пт–Вс)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточки домиков -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">
+                
+                <!-- Карточка 1: Купол «Эльбрус» (реальное фото глэмпинга) -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all flex flex-col reveal">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-forest-dark">
+                        <img 
+                            src="https://i.postimg.cc/NF65v26s/Screenshot-2026-12-15-10-30-44-60-1c337646f29875672b5a61192b9010f9.jpg" 
+                            onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Elbrus+Dome'"
+                            alt="Купол Эльбрус — Heaven Glamping Almaty" 
+                            class="w-full h-full object-cover object-bottom hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-forest/90 backdrop-blur-md text-cream text-xs font-medium px-3.5 py-1.5 rounded-full">
+                            <span data-i18n="dome_cap_1">До 2–3 гостей • Панорама</span>
+                        </div>
+                    </div>
+
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-3xl font-semibold text-forest" data-i18n="dome_1_title">Купол «Эльбрус»</h3>
+                                <div class="text-right">
+                                    <span id="price-elbrus" class="text-2xl sm:text-3xl font-semibold text-forest">от 40 000 ₸</span>
+                                    <span class="text-xs text-graphite/60 block" data-i18n="per_night">/ сутки</span>
+                                </div>
+                            </div>
+
+                            <p class="text-graphite/75 text-sm leading-relaxed mb-6" data-i18n="dome_1_desc">
+                                Уютный геокупол на зеленой лужайке с панорамным остеклением, собственной деревянной террасой, быстрым Wi-Fi Starlink и зоной барбекю.
+                            </p>
+
+                            <!-- Список удобств -->
+                            <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs sm:text-sm text-graphite/85 mb-8 border-t border-forest/10 pt-5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bed">Кровать King-size</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_floor">Теплый пол + климат</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_starlink">Wi-Fi Starlink</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bbq">Терраса и мангал</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="selectDomeAndScroll('elbrus')" class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-cream font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <span data-i18n="btn_book_dome">Забронировать</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Купол «Эверест» -->
+                <div class="bg-white rounded-3xl overflow-hidden border-2 border-sand/60 shadow-md hover:shadow-xl transition-all flex flex-col relative reveal">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-forest-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Everest+Dome'"
+                            alt="Купол Эверест с расширенной террасой" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-forest/90 backdrop-blur-md text-cream text-xs font-medium px-3.5 py-1.5 rounded-full">
+                            <span data-i18n="dome_cap_2">До 4 гостей • Видовой</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-sand text-graphite text-xs font-semibold px-3.5 py-1.5 rounded-full shadow">
+                            <span data-i18n="dome_popular">Выбор гостей</span>
+                        </div>
+                    </div>
+
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-3xl font-semibold text-forest" data-i18n="dome_2_title">Купол «Эверест»</h3>
+                                <div class="text-right">
+                                    <span id="price-everest" class="text-2xl sm:text-3xl font-semibold text-forest">от 45 000 ₸</span>
+                                    <span class="text-xs text-graphite/60 block" data-i18n="per_night">/ сутки</span>
+                                </div>
+                            </div>
+
+                            <p class="text-graphite/75 text-sm leading-relaxed mb-6" data-i18n="dome_2_desc">
+                                Просторный купольный дом с лучшим обзором на горный массив Заилийского Алатау, расширенной террасой и полным гостиничным комфортом.
+                            </p>
+
+                            <!-- Список удобств -->
+                            <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs sm:text-sm text-graphite/85 mb-8 border-t border-forest/10 pt-5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_view">Лучший обзор гор</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bath">Душ, халаты, тапочки</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_kitchen">Мини-кухня и посуда</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bbq">Приватная мангал-зона</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="selectDomeAndScroll('everest')" class="w-full py-3.5 rounded-full bg-sand hover:bg-sand-dark text-graphite font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <span data-i18n="btn_book_dome">Забронировать</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Домик «Монблан» -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all flex flex-col reveal">
+                    <div class="relative h-72 sm:h-80 overflow-hidden bg-forest-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Montblanc+House'"
+                            alt="Домик Монблан — Heaven Glamping Almaty" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-forest/90 backdrop-blur-md text-cream text-xs font-medium px-3.5 py-1.5 rounded-full">
+                            <span data-i18n="dome_cap_3">До 4 гостей • Атмосферный</span>
+                        </div>
+                    </div>
+
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-3xl font-semibold text-forest" data-i18n="dome_3_title">Домик «Монблан»</h3>
+                                <div class="text-right">
+                                    <span id="price-montblanc" class="text-2xl sm:text-3xl font-semibold text-forest">от 45 000 ₸</span>
+                                    <span class="text-xs text-graphite/60 block" data-i18n="per_night">/ сутки</span>
+                                </div>
+                            </div>
+
+                            <p class="text-graphite/75 text-sm leading-relaxed mb-6" data-i18n="dome_3_desc">
+                                Уединенный дизайнерский домик в окружении зелени и тишины с собственной террасой, теплым интерьером и прямым доступом к зоне отдыха.
+                            </p>
+
+                            <!-- Список удобств -->
+                            <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs sm:text-sm text-graphite/85 mb-8 border-t border-forest/10 pt-5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bed">Кровать King-size</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_floor">Теплый пол + климат</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_starlink">Wi-Fi Starlink</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sand-dark">✓</span> <span data-i18n="amen_bbq">Своя зона для жарки</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="selectDomeAndScroll('montblanc')" class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-cream font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <span data-i18n="btn_book_dome">Забронировать</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. БАННЫЙ КОМПЛЕКС, БАССЕЙН И ЧАН ==================== -->
+    <section id="spa" class="py-20 sm:py-28 bg-forest text-cream px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Декоративное мягкое свечение -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-sand/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Левая часть: Реальное фото бассейна и банного чана на террасе с видом на горы + фото бани -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 reveal">
+                <div class="sm:col-span-7 relative rounded-3xl overflow-hidden shadow-xl h-80 sm:h-[430px]">
+                    <img 
+                        src="https://i.postimg.cc/MZ7TTRBz/Screenshot-2026-12-15-10-28-58-45-1c337646f29875672b5a61192b9010f9.jpg" 
+                        onerror="this.src='https://placehold.co/600x800/27523D/FAF8F5?text=Pool+and+Hot+Tub'"
+                        alt="Бассейн и деревянная купель с видом на зеленые горы — Heaven Glamping Almaty" 
+                        class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                    >
+                    <div class="absolute bottom-3 left-3 bg-black/55 backdrop-blur-md text-cream text-xs px-3 py-1 rounded-full">
+                        Терраса с бассейном и чаном
+                    </div>
+                </div>
+                <div class="sm:col-span-5 relative rounded-3xl overflow-hidden shadow-xl h-72 sm:h-[430px] sm:mt-8">
+                    <img 
+                        src="https://images.unsplash.com/photo-1515362778563-6a8d0e44bc0b?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x800/27523D/FAF8F5?text=Wood+Sauna'"
+                        alt="Баня на дровах в горах" 
+                        class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                    >
+                    <div class="absolute bottom-3 left-3 bg-black/55 backdrop-blur-md text-cream text-xs px-3 py-1 rounded-full">
+                        Баня на дровах
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая часть: Описание и цены -->
+            <div class="lg:col-span-6 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-sand font-semibold" data-i18n="spa_eyebrow">SPA и отдых под открытым небом</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold mt-3 mb-6 leading-tight" data-i18n="spa_title">
+                    Горячий банный чан, баня на дровах и видовой бассейн
+                </h2>
+                <p class="text-cream/80 text-base sm:text-lg font-light leading-relaxed mb-8" data-i18n="spa_desc">
+                    Погрузитесь в горячую деревянную купель прямо на панорамной террасе с видом на зеленые склоны гор, попарьтесь в настоящей бане на дровах и освежитесь в бассейне под чистым небом Алматы.
+                </p>
+
+                <!-- Карточки услуг SPA -->
+                <div class="space-y-4 mb-8">
+                    <div class="bg-forest-light/60 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-serif text-2xl font-semibold text-sand-light" data-i18n="spa_tub_title">Банный чан / купель на террасе</h4>
+                            <p class="text-xs sm:text-sm text-cream/75 mt-1" data-i18n="spa_tub_desc">Горячая купель на дровах с видом на горы</p>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="text-xl sm:text-2xl font-semibold whitespace-nowrap">от 35 000 ₸</span>
+                            <button onclick="addSpaToBooking('tub')" class="px-4 py-2 rounded-full bg-sand hover:bg-sand-dark text-graphite text-xs sm:text-sm font-medium transition-all whitespace-nowrap" data-i18n="btn_add_spa">
+                                + Добавить к брони
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-forest-light/60 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-serif text-2xl font-semibold text-sand-light" data-i18n="spa_sauna_title">Баня на дровах</h4>
+                            <p class="text-xs sm:text-sm text-cream/75 mt-1" data-i18n="spa_sauna_desc">Традиционная парная на дровах и горный чай</p>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="text-xl sm:text-2xl font-semibold whitespace-nowrap">от 30 000 ₸</span>
+                            <button onclick="addSpaToBooking('sauna')" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-cream border border-white/20 text-xs sm:text-sm font-medium transition-all whitespace-nowrap" data-i18n="btn_add_spa">
+                                + Добавить к брони
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ГАЛЕРЕЯ АТМОСФЕРЫ ==================== -->
+    <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="gal_eyebrow">Атмосфера</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-2" data-i18n="gal_title">
+                Реальные кадры из Heaven Glamping
+            </h2>
+        </div>
+
+        <!-- Сетка фотографий с открытием в лайтбоксе (включая обе реальные фотографии) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+            <!-- Реальное фото 1: Купол на фоне неба и деревьев -->
+            <div onclick="openLightbox(this.querySelector('img').src)" class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden cursor-pointer lg:col-span-2 bg-forest-dark">
+                <img src="https://i.postimg.cc/NF65v26s/Screenshot-2026-12-15-10-30-44-60-1c337646f29875672b5a61192b9010f9.jpg" onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Heaven+Dome'" alt="Купольный дом Heaven Glamping на фоне неба и деревьев" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-white/90 text-graphite px-4 py-2 rounded-full text-xs font-medium">Увеличить фото</span>
+                </div>
+            </div>
+
+            <!-- Реальное фото 2: Бассейн и чан на террасе с видом на горы -->
+            <div onclick="openLightbox(this.querySelector('img').src)" class="group relative h-80 sm:h-96 rounded-3xl overflow-hidden cursor-pointer lg:col-span-2 bg-forest-dark">
+                <img src="https://i.postimg.cc/MZ7TTRBz/Screenshot-2026-12-15-10-28-58-45-1c337646f29875672b5a61192b9010f9.jpg" onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Mountain+Pool'" alt="Бассейн и купель с видом на зеленые горы" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-white/90 text-graphite px-4 py-2 rounded-full text-xs font-medium">Увеличить фото</span>
+                </div>
+            </div>
+
+            <div onclick="openLightbox(this.querySelector('img').src)" class="group relative h-72 rounded-3xl overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1518733057094-95b53143d2a7?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/1B3B2B/FAF8F5?text=Cozy+Interior'" alt="Уютный интерьер купола" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-white/90 text-graphite px-4 py-2 rounded-full text-xs font-medium">Увеличить фото</span>
+                </div>
+            </div>
+
+            <div onclick="openLightbox(this.querySelector('img').src)" class="group relative h-72 rounded-3xl overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x800/1B3B2B/FAF8F5?text=Evening+Lights'" alt="Вечерняя подсветка террасы" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-white/90 text-graphite px-4 py-2 rounded-full text-xs font-medium">Увеличить фото</span>
+                </div>
+            </div>
+
+            <div onclick="openLightbox(this.querySelector('img').src)" class="group relative h-72 rounded-3xl overflow-hidden cursor-pointer lg:col-span-2">
+                <img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=1200&q=80" onerror="this.src='https://placehold.co/800x600/1B3B2B/FAF8F5?text=Mountain+Morning'" alt="Утро в горах Алматы" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="bg-white/90 text-graphite px-4 py-2 rounded-full text-xs font-medium">Увеличить фото</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ОТЗЫВЫ ГОСТЕЙ ==================== -->
+    <section id="reviews" class="py-20 sm:py-28 bg-cream-dark/60 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="rev_eyebrow">Впечатления</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-2" data-i18n="rev_title">Что говорят наши гости</h2>
+                </div>
+
+                <!-- Бейдж 2ГИС -->
+                <div class="inline-flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border border-forest/10 shadow-sm self-start">
+                    <div class="w-12 h-12 rounded-xl bg-[#27AE60] text-white font-bold flex items-center justify-center text-lg">
+                        4.9
+                    </div>
+                    <div>
+                        <div class="font-semibold text-graphite text-sm sm:text-base" data-i18n="rev_badge_title">Рейтинг 4.9 в 2ГИС</div>
+                        <div class="text-xs text-graphite/60" data-i18n="rev_badge_sub">Более 140 реальных отзывов</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Отзыв 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex text-sand text-lg mb-4">★★★★★</div>
+                        <p class="text-graphite/85 text-sm sm:text-base leading-relaxed italic mb-6">
+                            «Отмечали годовщину в куполе Luxe. Это восторг! Горячий чан с апельсинами и пихтой вечером под звездами — лучшее, что можно придумать в 30 минутах от города. Внутри очень тепло, даже ночью».
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 border-t border-forest/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-semibold">А</div>
+                        <div>
+                            <div class="font-medium text-sm text-graphite">Айгерим Садыкова</div>
+                            <div class="text-xs text-graphite/55">Алматы • Отзыв из 2ГИС</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex text-sand text-lg mb-4">★★★★★</div>
+                        <p class="text-graphite/85 text-sm sm:text-base leading-relaxed italic mb-6">
+                            «Приезжали из Астаны на выходные, искали тишину и горы без толп туристов. Айнабулак — супер локация: тишина звенящая, утром просыпаешься и видишь горы прямо с подушки. Персонал очень вежливый».
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 border-t border-forest/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-sand text-graphite flex items-center justify-center font-serif font-semibold">Д</div>
+                        <div>
+                            <div class="font-medium text-sm text-graphite">Данияр Нурланов</div>
+                            <div class="text-xs text-graphite/55">Астана • Отзыв из 2ГИС</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-forest/10 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex text-sand text-lg mb-4">★★★★★</div>
+                        <p class="text-graphite/85 text-sm sm:text-base leading-relaxed italic mb-6">
+                            «Идеальная чистота, пахнет деревом и свежестью. Очень понравилось, что у каждого купола своя приватная территория и никто никому не мешает. Обязательно вернемся зимой в снегопад!»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 border-t border-forest/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-forest-light text-cream flex items-center justify-center font-serif font-semibold">Е</div>
+                        <div>
+                            <div class="font-medium text-sm text-graphite">Елена Кравцова</div>
+                            <div class="text-xs text-graphite/55">Алматы • Отзыв из 2ГИС</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8 & 9. КОНТАКТЫ + ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР БРОНИРОВАНИЯ ==================== -->
+    <section id="booking" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Левая колонка: Контакты и как добраться -->
+            <div id="contacts" class="lg:col-span-5 space-y-8 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="cont_eyebrow">Локация и правила</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-forest font-semibold mt-2 mb-4" data-i18n="cont_title">Как добраться</h2>
+                    <p class="text-graphite/75 text-sm sm:text-base leading-relaxed" data-i18n="cont_desc">
+                        Мы находимся в живописном предгорье Алматы — СТ Айнабулак. Дорога от центра города занимает около 30–35 минут по асфальтированной трассе.
+                    </p>
+                </div>
+
+                <div class="space-y-4 bg-white p-6 sm:p-8 rounded-3xl border border-forest/10 shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-forest/5 text-forest flex items-center justify-center shrink-0 mt-0.5">📍</div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-graphite/50" data-i18n="cont_addr_label">Адрес</div>
+                            <div class="font-medium text-graphite mt-0.5" data-i18n="cont_addr_val">г. Алматы, Бостандыкский район, СТ Айнабулак, территория 3/5</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-forest/5 text-forest flex items-center justify-center shrink-0 mt-0.5">🕒</div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-graphite/50" data-i18n="cont_time_label">Время заезда и выезда</div>
+                            <div class="font-medium text-graphite mt-0.5" data-i18n="cont_time_val">Заезд с 14:00 • Выезд до 12:00</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-forest/5 text-forest flex items-center justify-center shrink-0 mt-0.5">📱</div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-graphite/50" data-i18n="cont_soc_label">Мы на связи</div>
+                            <div class="flex flex-wrap gap-3 mt-2">
+                                <a href="https://wa.me/77781354052" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-sand-dark underline underline-offset-4">
+                                    WhatsApp (+7 778 135 40 52)
+                                </a>
+                                <span class="text-graphite/30">•</span>
+                                <a href="https://instagram.com/heaven.glamping.almaty" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-sand-dark underline underline-offset-4">
+                                    @heaven.glamping.almaty
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Стилизованная карта проезда -->
+                <div class="relative h-56 rounded-3xl overflow-hidden border border-forest/15 bg-forest-dark text-cream p-6 flex flex-col justify-between shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=70" onerror="this.style.display='none'" alt="Карта маршрута" class="absolute inset-0 w-full h-full object-cover opacity-25">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="bg-sand text-graphite text-xs font-semibold px-3 py-1 rounded-full">2ГИС / Google Maps</span>
+                        <span class="text-xs text-cream/80">30 мин от пр. Аль-Фараби</span>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="font-serif text-2xl font-semibold">Heaven Glamping Almaty</div>
+                        <a href="https://2gis.kz/almaty" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-2 text-xs sm:text-sm text-sand-light hover:text-white transition-colors">
+                            <span data-i18n="open_2gis">Открыть маршрут в 2ГИС →</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Интерактивный калькулятор и форма бронирования -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-forest/15 shadow-xl reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-sand-dark font-semibold" data-i18n="book_eyebrow">Онлайн-расчет и бронь</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-forest font-semibold mt-2 mb-6" data-i18n="book_title">
+                    Рассчитайте стоимость вашего отдыха
+                </h3>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                    <!-- 1. Выбор купола / домика -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-2" data-i18n="form_dome_label">Выберите купол или домик</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="domeType" value="elbrus" checked onchange="calculateTotal()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border border-forest/15 peer-checked:border-forest peer-checked:bg-forest/5 transition-all h-full">
+                                    <div class="font-semibold text-graphite text-sm" data-i18n="dome_1_short">Купол «Эльбрус»</div>
+                                    <div class="text-xs text-graphite/60 mt-1" id="calc-hint-elbrus">40 000 ₸ / сутки</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="domeType" value="everest" onchange="calculateTotal()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border border-forest/15 peer-checked:border-forest peer-checked:bg-forest/5 transition-all h-full">
+                                    <div class="font-semibold text-graphite text-sm" data-i18n="dome_2_short">Купол «Эверест»</div>
+                                    <div class="text-xs text-graphite/60 mt-1" id="calc-hint-everest">45 000 ₸ / сутки</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="domeType" value="montblanc" onchange="calculateTotal()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border border-forest/15 peer-checked:border-forest peer-checked:bg-forest/5 transition-all h-full">
+                                    <div class="font-semibold text-graphite text-sm" data-i18n="dome_3_short">Домик «Монблан»</div>
+                                    <div class="text-xs text-graphite/60 mt-1" id="calc-hint-montblanc">45 000 ₸ / сутки</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. День недели и количество суток -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-2" data-i18n="form_day_label">Тариф дней</label>
+                            <select id="calc-day-type" onchange="calculateTotal()" class="w-full px-4 py-3.5 rounded-2xl border border-forest/15 bg-cream/40 text-graphite text-sm focus:outline-none focus:border-forest">
+                                <option value="weekday" data-i18n="rate_weekday">Будни (Пн–Чт)</option>
+                                <option value="weekend" data-i18n="rate_weekend">Выходные (Пт–Вс)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-2" data-i18n="form_nights_label">Количество суток</label>
+                            <div class="flex items-center border border-forest/15 rounded-2xl bg-cream/40 overflow-hidden">
+                                <button type="button" onclick="changeNights(-1)" class="px-4 py-3 text-lg font-medium hover:bg-forest/10 transition-colors">−</button>
+                                <input id="calc-nights" type="number" value="1" min="1" max="14" readonly class="w-full text-center bg-transparent font-semibold text-graphite text-sm focus:outline-none">
+                                <button type="button" onclick="changeNights(1)" class="px-4 py-3 text-lg font-medium hover:bg-forest/10 transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Дополнительные опции (SPA) -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-2" data-i18n="form_extra_label">Дополнительно к отдыху</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-forest/15 cursor-pointer hover:bg-cream/50 transition-colors">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" id="extra-tub" onchange="calculateTotal()" class="w-4 h-4 accent-forest rounded">
+                                    <span class="text-sm text-graphite" data-i18n="extra_tub_label">Банный чан / купель</span>
+                                </div>
+                                <span class="text-xs font-semibold text-forest">+35 000 ₸</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-forest/15 cursor-pointer hover:bg-cream/50 transition-colors">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="checkbox" id="extra-sauna" onchange="calculateTotal()" class="w-4 h-4 accent-forest rounded">
+                                    <span class="text-sm text-graphite" data-i18n="extra_sauna_label">Баня на дровах</span>
+                                </div>
+                                <span class="text-xs font-semibold text-forest">+30 000 ₸</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Контактные данные гостя -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-1.5" data-i18n="form_name">Ваше имя</label>
+                            <input type="text" id="guest-name" required placeholder="Алихан" class="w-full px-4 py-3 rounded-2xl border border-forest/15 text-sm focus:outline-none focus:border-forest">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-1.5" data-i18n="form_phone">Телефон / WhatsApp</label>
+                            <input type="tel" id="guest-phone" required placeholder="+7 (777) 000-00-00" class="w-full px-4 py-3 rounded-2xl border border-forest/15 text-sm focus:outline-none focus:border-forest">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-graphite/60 font-medium mb-1.5" data-i18n="form_date">Дата заезда</label>
+                            <input type="date" id="guest-date" required class="w-full px-4 py-3 rounded-2xl border border-forest/15 text-sm focus:outline-none focus:border-forest">
+                        </div>
+                    </div>
+
+                    <!-- Итоговая плашка -->
+                    <div class="bg-cream rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-forest/10">
+                        <div>
+                            <div class="text-xs text-graphite/60 uppercase tracking-wider" data-i18n="total_label">Предварительная стоимость</div>
+                            <div id="total-price" class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-0.5">50 000 ₸</div>
+                        </div>
+                        <button type="submit" class="px-7 py-4 rounded-full bg-forest hover:bg-forest-light text-cream font-medium text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span data-i18n="btn_submit_booking">Отправить в WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-forest-dark text-cream/75 py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="font-serif text-2xl text-cream font-semibold">Heaven Glamping Almaty</div>
+                <div class="text-xs text-cream/50 mt-1">г. Алматы, Бостандыкский район, СТ Айнабулак, территория 3/5</div>
+            </div>
+            <div class="flex items-center gap-6 text-sm">
+                <a href="#about" class="hover:text-sand transition-colors" data-i18n="nav_about">О глэмпинге</a>
+                <a href="#domes" class="hover:text-sand transition-colors" data-i18n="nav_domes">Тарифы</a>
+                <a href="https://instagram.com/heaven.glamping.almaty" target="_blank" rel="noopener noreferrer" class="hover:text-sand transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ БРОНИ ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto mb-4 text-3xl">
+                ✓
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-forest mb-2" data-i18n="modal_title">Заявка сформирована!</h3>
+            <p class="text-sm text-graphite/75 mb-5" data-i18n="modal_desc">
+                Мы подготовили ваше сообщение для менеджера Heaven Glamping Almaty. Нажмите кнопку ниже, чтобы перейти в WhatsApp и закрепить даты.
+            </p>
+            <div id="modal-summary" class="bg-cream rounded-2xl p-4 text-left text-xs sm:text-sm text-graphite/85 space-y-1.5 mb-6 border border-forest/10"></div>
+            <div class="flex flex-col gap-3">
+                <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-sm transition-all shadow">
+                    Открыть WhatsApp и отправить
+                </a>
+                <button onclick="closeBookingModal()" class="w-full py-3 rounded-full bg-cream hover:bg-cream-dark text-graphite text-sm font-medium transition-colors">
+                    Закрыть окно
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЛАЙТБОКС ДЛЯ ГАЛЕРЕИ ==================== -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 cursor-zoom-out">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl font-light">&times;</button>
+        <img id="lightbox-img" src="" alt="Просмотр фото" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain">
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        // 1. База переводов RU / EN
+        const translations = {
+            ru: {
+                nav_about: "О глэмпинге",
+                nav_domes: "Домики и цены",
+                nav_spa: "Баня, чан и бассейн",
+                nav_gallery: "Галерея",
+                nav_reviews: "Отзывы",
+                nav_contacts: "Контакты",
+                btn_whatsapp_nav: "WhatsApp",
+                hero_badge: "Алматы, СТ Айнабулак, 3/5",
+                hero_title: "Уединенный отдых в горах Алматы с панорамным видом",
+                hero_subtitle: "Дизайнерские купольные дома в Айнабулаке, горячий банный чан, видовой бассейн и абсолютная тишина в 30 минутах от города",
+                hero_btn_book: "Забронировать домик",
+                hero_btn_rates: "Смотреть тарифы",
+                about_eyebrow: "Философия отдыха",
+                about_title: "Единение с природой без компромиссов в комфорте",
+                about_desc: "Мы создали пространство, где утренний кофе начинается с вида на заснеженные пики Заилийского Алатау, а вечер заканчивается в горячем чане под звездами.",
+                feat_1_title: "30 минут от центра Алматы",
+                feat_1_desc: "Удобный подъезд в СТ Айнабулак без долгой утомительной дороги — идеально даже для спонтанного вечера.",
+                feat_2_title: "Панорамный вид на горы 180°",
+                feat_2_desc: "Вид на живописные вершины Заилийского Алатау прямо из вашей кровати через панорамное окно купола.",
+                feat_3_title: "Приватный горячий чан и баня",
+                feat_3_desc: "Собственная терраса с деревянным банным чаном на дровах, баней и бассейном с видом на горы.",
+                feat_4_title: "Полный комфорт и Starlink",
+                feat_4_desc: "Теплый пол, ортопедический матрас King-size, собственный санузел с душем, быстрый Wi-Fi Starlink и зона барбекю.",
+                domes_eyebrow: "Проживание",
+                domes_title: "Дизайнерские купольные дома",
+                rate_weekday: "Будни (Пн–Чт)",
+                rate_weekend: "Выходные (Пт–Вс)",
+                dome_cap_1: "До 2–3 гостей • Панорама",
+                dome_1_title: "Купол «Эльбрус»",
+                dome_1_desc: "Уютный геокупол на зеленой лужайке с панорамным остеклением, собственной деревянной террасой, быстрым Wi-Fi Starlink и зоной барбекю.",
+                dome_cap_2: "До 4 гостей • Видовой",
+                dome_popular: "Выбор гостей",
+                dome_2_title: "Купол «Эверест»",
+                dome_2_desc: "Просторный купольный дом с лучшим обзором на горный массив Заилийского Алатау, расширенной террасой и полным гостиничным комфортом.",
+                dome_cap_3: "До 4 гостей • Атмосферный",
+                dome_3_title: "Домик «Монблан»",
+                dome_3_desc: "Уединенный дизайнерский домик в окружении зелени и тишины с собственной террасой, теплым интерьером и прямым доступом к зоне отдыха.",
+                per_night: "/ сутки",
+                amen_bed: "Кровать King-size",
+                amen_floor: "Теплый пол + климат",
+                amen_starlink: "Wi-Fi Starlink",
+                amen_bath: "Душ, халаты, тапочки",
+                amen_bbq: "Терраса и мангал",
+                amen_kitchen: "Мини-кухня и посуда",
+                amen_view: "Лучший обзор гор",
+                btn_book_dome: "Забронировать",
+                spa_eyebrow: "SPA и отдых под открытым небом",
+                spa_title: "Горячий банный чан, баня на дровах и видовой бассейн",
+                spa_desc: "Погрузитесь в горячую деревянную купель прямо на панорамной террасе с видом на зеленые склоны гор, попарьтесь в настоящей бане на дровах и освежитесь в бассейне под чистым небом Алматы.",
+                spa_tub_title: "Банный чан / купель на террасе",
+                spa_tub_desc: "Горячая купель на дровах с видом на горы",
+                spa_sauna_title: "Баня на дровах",
+                spa_sauna_desc: "Традиционная парная на дровах и горный чай",
+                btn_add_spa: "+ Добавить к брони",
+                gal_eyebrow: "Атмосфера",
+                gal_title: "Реальные кадры из Heaven Glamping",
+                rev_eyebrow: "Впечатления",
+                rev_title: "Что говорят наши гости",
+                rev_badge_title: "Рейтинг 4.9 в 2ГИС",
+                rev_badge_sub: "Более 140 реальных отзывов",
+                cont_eyebrow: "Локация и правила",
+                cont_title: "Как добраться",
+                cont_desc: "Мы находимся в живописном предгорье Алматы — СТ Айнабулак. Дорога от центра города занимает около 30–35 минут по асфальтированной трассе.",
+                cont_addr_label: "Адрес",
+                cont_addr_val: "г. Алматы, Бостандыкский район, СТ Айнабулак, территория 3/5",
+                cont_time_label: "Время заезда и выезда",
+                cont_time_val: "Заезд с 14:00 • Выезд до 12:00",
+                cont_soc_label: "Мы на связи",
+                open_2gis: "Открыть маршрут в 2ГИС →",
+                book_eyebrow: "Онлайн-расчет и бронь",
+                book_title: "Рассчитайте стоимость вашего отдыха",
+                form_dome_label: "Выберите купол или домик",
+                dome_1_short: "Купол «Эльбрус»",
+                dome_2_short: "Купол «Эверест»",
+                dome_3_short: "Домик «Монблан»",
+                form_day_label: "Тариф дней",
+                form_nights_label: "Количество суток",
+                form_extra_label: "Дополнительно к отдыху",
+                extra_tub_label: "Банный чан / купель",
+                extra_sauna_label: "Баня на дровах",
+                form_name: "Ваше имя",
+                form_phone: "Телефон / WhatsApp",
+                form_date: "Дата заезда",
+                total_label: "Предварительная стоимость",
+                btn_submit_booking: "Отправить в WhatsApp",
+                modal_title: "Заявка сформирована!",
+                modal_desc: "Мы подготовили ваше сообщение для менеджера Heaven Glamping Almaty. Нажмите кнопку ниже, чтобы перейти в WhatsApp и закрепить даты."
+            },
+            en: {
+                nav_about: "About",
+                nav_domes: "Domes & Rates",
+                nav_spa: "Sauna, Tub & Pool",
+                nav_gallery: "Gallery",
+                nav_reviews: "Reviews",
+                nav_contacts: "Location",
+                btn_whatsapp_nav: "WhatsApp",
+                hero_badge: "Almaty, Ainabulak 3/5",
+                hero_title: "Secluded Mountain Retreat in Almaty with Panoramic Views",
+                hero_subtitle: "Designer geodesic domes in Ainabulak, open-air wood-fired hot tub, mountain-view pool, and pure silence just 30 minutes from the city.",
+                hero_btn_book: "Book a Dome",
+                hero_btn_rates: "Explore Rates",
+                about_eyebrow: "Philosophy",
+                about_title: "Nature Immersion Without Compromising Comfort",
+                about_desc: "We created a sanctuary where morning coffee begins with views of the snow-capped Trans-Ili Alatau peaks and evenings end in a steaming hot tub under the stars.",
+                feat_1_title: "30 Mins from Almaty Center",
+                feat_1_desc: "Easy asphalt access to Ainabulak without exhausting mountain driving — ideal even for a spontaneous getaway.",
+                feat_2_title: "180° Panoramic Mountain View",
+                feat_2_desc: "Wake up facing the breathtaking peaks of the Trans-Ili Alatau right from your bed through the panoramic dome window.",
+                feat_3_title: "Private Hot Tub & Sauna",
+                feat_3_desc: "Private wooden terrace featuring a wood-fired hot tub, traditional sauna, and mountain-view swimming pool.",
+                feat_4_title: "Full Comfort & Starlink",
+                feat_4_desc: "Heated floors, King-size orthopedic mattress, private en-suite bathroom, high-speed Starlink Wi-Fi, and BBQ area.",
+                domes_eyebrow: "Accommodation",
+                domes_title: "Designer Geodesic Domes",
+                rate_weekday: "Weekdays (Mon–Thu)",
+                rate_weekend: "Weekends (Fri–Sun)",
+                dome_cap_1: "Up to 2–3 guests • Panoramic",
+                dome_1_title: "«Elbrus» Dome",
+                dome_1_desc: "Cozy geodesic dome on a green lawn with panoramic glazing, private wooden deck, fast Starlink Wi-Fi, and BBQ area.",
+                dome_cap_2: "Up to 4 guests • Scenic",
+                dome_popular: "Most Popular",
+                dome_2_title: "«Everest» Dome",
+                dome_2_desc: "Spacious geodesic dome with the finest views of the Trans-Ili Alatau mountains, expanded terrace, and full hotel comfort.",
+                dome_cap_3: "Up to 4 guests • Cozy",
+                dome_3_title: "«Montblanc» Cabin",
+                dome_3_desc: "Secluded designer cabin surrounded by greenery and silence with a private terrace and direct access to the lounge area.",
+                per_night: "/ night",
+                amen_bed: "King-size Bed",
+                amen_floor: "Heated Floor & AC",
+                amen_starlink: "Starlink Wi-Fi",
+                amen_bath: "Shower, Robes & Slippers",
+                amen_bbq: "Private Deck & BBQ",
+                amen_kitchen: "Kitchenette & Tableware",
+                amen_view: "Best Mountain View",
+                btn_book_dome: "Book Now",
+                spa_eyebrow: "Open-Air SPA & Pool",
+                spa_title: "Wood-Fired Hot Tub, Sauna & Mountain-View Pool",
+                spa_desc: "Soak in a steaming wooden hot tub right on the panoramic terrace overlooking green mountain slopes, relax in a wood-fired sauna, and refresh in our outdoor pool.",
+                spa_tub_title: "Terrace Wood-Fired Hot Tub",
+                spa_tub_desc: "Steaming wooden hot tub overlooking the mountains",
+                spa_sauna_title: "Wood-Fired Sauna",
+                spa_sauna_desc: "Traditional wood sauna and herbal mountain tea",
+                btn_add_spa: "+ Add to Booking",
+                gal_eyebrow: "Atmosphere",
+                gal_title: "Real Moments at Heaven Glamping",
+                rev_eyebrow: "Guest Stories",
+                rev_title: "What Our Guests Say",
+                rev_badge_title: "4.9 Rating on 2GIS",
+                rev_badge_sub: "Over 140 verified reviews",
+                cont_eyebrow: "Location & Rules",
+                cont_title: "How to Get Here",
+                cont_desc: "Located in the scenic foothills of Almaty — Ainabulak. Just a 30–35 minute drive from downtown Almaty.",
+                cont_addr_label: "Address",
+                cont_addr_val: "Almaty, Bostandyk District, Ainabulak 3/5",
+                cont_time_label: "Check-in & Check-out",
+                cont_time_val: "Check-in from 14:00 • Check-out by 12:00",
+                cont_soc_label: "Contact Us",
+                open_2gis: "Open Route in 2GIS →",
+                book_eyebrow: "Online Calculator",
+                book_title: "Calculate Your Stay",
+                form_dome_label: "Select Dome or Cabin",
+                dome_1_short: "«Elbrus» Dome",
+                dome_2_short: "«Everest» Dome",
+                dome_3_short: "«Montblanc» Cabin",
+                form_day_label: "Day Tariff",
+                form_nights_label: "Number of Nights",
+                form_extra_label: "Add-on Experiences",
+                extra_tub_label: "Wood-Fired Hot Tub",
+                extra_sauna_label: "Wood-Fired Sauna",
+                form_name: "Your Name",
+                form_phone: "Phone / WhatsApp",
+                form_date: "Check-in Date",
+                total_label: "Estimated Total",
+                btn_submit_booking: "Send via WhatsApp",
+                modal_title: "Booking Request Ready!",
+                modal_desc: "We prepared your reservation message for Heaven Glamping Almaty. Click below to send it via WhatsApp and confirm your dates."
+            }
+        };
+
+        let currentLang = 'ru';
+        let currentRateType = 'weekday';
+
+        const PRICES = {
+            elbrus: { weekday: 40000, weekend: 50000 },
+            everest: { weekday: 45000, weekend: 55000 },
+            montblanc: { weekday: 45000, weekend: 55000 },
+            tub: 35000,
+            sauna: 30000
+        };
+
+        // Форматирование числа в тенге
+        function formatKZT(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+        }
+
+        // Переключение языка RU / EN
+        function setLanguage(lang) {
+            currentLang = lang;
+            const ruBtn = document.getElementById('lang-ru');
+            const enBtn = document.getElementById('lang-en');
+
+            if (lang === 'ru') {
+                ruBtn.className = "px-2.5 py-1 rounded-full bg-sand text-graphite transition-all";
+                enBtn.className = "px-2.5 py-1 rounded-full transition-all opacity-80 hover:opacity-100";
+            } else {
+                enBtn.className = "px-2.5 py-1 rounded-full bg-sand text-graphite transition-all";
+                ruBtn.className = "px-2.5 py-1 rounded-full transition-all opacity-80 hover:opacity-100";
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            calculateTotal();
+        }
+
+        // Переключение тарифов Будни / Выходные в блоке карточек
+        function setGlobalRateType(type) {
+            currentRateType = type;
+            const wdBtn = document.getElementById('rate-weekday-btn');
+            const weBtn = document.getElementById('rate-weekend-btn');
+
+            if (type === 'weekday') {
+                wdBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium bg-forest text-cream transition-all";
+                weBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium text-graphite/70 hover:text-graphite transition-all";
+            } else {
+                weBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium bg-forest text-cream transition-all";
+                wdBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium text-graphite/70 hover:text-graphite transition-all";
+            }
+
+            const fromPrefix = currentLang === 'ru' ? 'от ' : 'from ';
+            document.getElementById('price-elbrus').textContent = fromPrefix + formatKZT(PRICES.elbrus[type]);
+            document.getElementById('price-everest').textContent = fromPrefix + formatKZT(PRICES.everest[type]);
+            document.getElementById('price-montblanc').textContent = fromPrefix + formatKZT(PRICES.montblanc[type]);
+
+            // Синхронизируем с калькулятором
+            document.getElementById('calc-day-type').value = type;
+            calculateTotal();
+        }
+
+        // Выбор домика из карточки и плавный переход к форме
+        function selectDomeAndScroll(domeType) {
+            const radio = document.querySelector(`input[name="domeType"][value="${domeType}"]`);
+            if (radio) radio.checked = true;
+            document.getElementById('calc-day-type').value = currentRateType;
+            calculateTotal();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Добавление бани или чана из блока SPA
+        function addSpaToBooking(item) {
+            if (item === 'tub') {
+                document.getElementById('extra-tub').checked = true;
+            } else if (item === 'sauna') {
+                document.getElementById('extra-sauna').checked = true;
+            }
+            calculateTotal();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Изменение количества суток
+        function changeNights(delta) {
+            const input = document.getElementById('calc-nights');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 14) val = 14;
+            input.value = val;
+            calculateTotal();
+        }
+
+        // Пересчет итоговой стоимости в калькуляторе
+        function calculateTotal() {
+            const domeType = document.querySelector('input[name="domeType"]:checked').value;
+            const dayType = document.getElementById('calc-day-type').value;
+            const nights = parseInt(document.getElementById('calc-nights').value) || 1;
+            const hasTub = document.getElementById('extra-tub').checked;
+            const hasSauna = document.getElementById('extra-sauna').checked;
+
+            // Обновляем подсказки цен в радио-кнопках
+            const perNightText = currentLang === 'ru' ? '/ сутки' : '/ night';
+            document.getElementById('calc-hint-elbrus').textContent = `${formatKZT(PRICES.elbrus[dayType])} ${perNightText}`;
+            document.getElementById('calc-hint-everest').textContent = `${formatKZT(PRICES.everest[dayType])} ${perNightText}`;
+            document.getElementById('calc-hint-montblanc').textContent = `${formatKZT(PRICES.montblanc[dayType])} ${perNightText}`;
+
+            let total = PRICES[domeType][dayType] * nights;
+            if (hasTub) total += PRICES.tub;
+            if (hasSauna) total += PRICES.sauna;
+
+            document.getElementById('total-price').textContent = formatKZT(total);
+            return total;
+        }
+
+        // Отправка формы бронирования (показ модального окна и формирование ссылки WhatsApp)
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+
+            const domeType = document.querySelector('input[name="domeType"]:checked').value;
+            const domeNames = {
+                elbrus: 'Купол «Эльбрус»',
+                everest: 'Купол «Эверест»',
+                montblanc: 'Домик «Монблан»'
+            };
+            const domeName = domeNames[domeType] || 'Купол «Эльбрус»';
+            const dayType = document.getElementById('calc-day-type').value === 'weekday' ? 'Будни' : 'Выходные';
+            const nights = document.getElementById('calc-nights').value;
+            const hasTub = document.getElementById('extra-tub').checked;
+            const hasSauna = document.getElementById('extra-sauna').checked;
+            const name = document.getElementById('guest-name').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+            const date = document.getElementById('guest-date').value;
+            const total = formatKZT(calculateTotal());
+
+            let extras = [];
+            if (hasTub) extras.push('Банный чан / купель');
+            if (hasSauna) extras.push('Баня на дровах');
+            const extrasStr = extras.length > 0 ? extras.join(', ') : 'Без доп. услуг';
+
+            // Заполняем сводку в модальном окне
+            document.getElementById('modal-summary').innerHTML = `
+                <div><strong>Гость:</strong> ${name} (${phone})</div>
+                <div><strong>Дата заезда:</strong> ${date} (${nights} сут., ${dayType})</div>
+                <div><strong>Размещение:</strong> ${domeName}</div>
+                <div><strong>Дополнительно:</strong> ${extrasStr}</div>
+                <div class="pt-1 text-forest font-semibold"><strong>Итого:</strong> ${total}</div>
+            `;
+
+            // Формируем текст сообщения для WhatsApp на реальный номер Heaven Glamping Almaty
+            const waText = `Здравствуйте! Хочу забронировать отдых в Heaven Glamping Almaty:%0A` +
+                `• Имя: ${encodeURIComponent(name)}%0A` +
+                `• Телефон: ${encodeURIComponent(phone)}%0A` +
+                `• Дата заезда: ${encodeURIComponent(date)} (${nights} сут.)%0A` +
+                `• Домик: ${encodeURIComponent(domeName)} (${encodeURIComponent(dayType)})%0A` +
+                `• Доп. услуги: ${encodeURIComponent(extrasStr)}%0A` +
+                `• Предварительная сумма: ${encodeURIComponent(total)}`;
+
+            document.getElementById('modal-wa-link').href = `https://wa.me/77781354052?text=${waText}`;
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Лайтбокс галереи
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        // Мобильное меню
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Изменение стиля шапки при скролле
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 60) {
+                header.classList.add('glass-header', 'text-graphite', 'py-3', 'shadow-sm');
+                header.classList.remove('text-white', 'py-4');
+            } else {
+                header.classList.remove('glass-header', 'text-graphite', 'py-3', 'shadow-sm');
+                header.classList.add('text-white', 'py-4');
+            }
+        });
+
+        // Анимация появления элементов при скролле (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Устанавливаем минимальную дату заезда (сегодня)
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('guest-date');
+            if (dateInput) {
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+            calculateTotal();
+        });
+    </script>
+</body>
+</html>
